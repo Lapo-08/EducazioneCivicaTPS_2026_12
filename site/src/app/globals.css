@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* ── Design tokens ──────────────────────────────────────────────
+   Notte profonda come fondo, blu elettrico come azione,
+   viola per i concetti "neurali", ciano per dati e segnali. */
+@theme {
+  --color-ink-950: #04060d;
+  --color-ink-900: #070b18;
+  --color-ink-850: #0a1022;
+  --color-ink-800: #0e162e;
+  --color-ink-700: #16213f;
+  --color-ink-600: #22305a;
+  --color-fg: #e8ecfb;
+  --color-fg-muted: #a3aed0;
+  --color-fg-dim: #7a86ab;
+  --color-electric: #4d7cff;
+  --color-electric-soft: #7fa2ff;
+  --color-violet: #9b6bff;
+  --color-cyan: #2fd6f0;
+  --color-signal-ok: #3ee0a1;
+  --color-signal-warn: #ffb547;
+  --color-signal-bad: #ff5c7a;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+
+  --radius-card: 1rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --line: rgb(148 163 255 / 0.12);
+  --line-strong: rgb(148 163 255 / 0.22);
+  --nav-h: 4rem;
+}
+
+html {
+  background: var(--color-ink-950);
+  color: var(--color-fg);
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgb(77 124 255 / 0.4); }
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── Reusable primitives ───────────────────────────────────── */
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .wrap-prose { @apply mx-auto w-full max-w-3xl px-5 sm:px-8; }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-cyan;
+  }
+  .h-display {
+    @apply text-balance font-semibold tracking-tight text-fg;
+    font-size: clamp(2.5rem, 6vw, 5.25rem);
+    line-height: 1.02;
+  }
+  .h-section {
+    @apply text-balance font-semibold tracking-tight text-fg;
+    font-size: clamp(1.875rem, 3.6vw, 3rem);
+    line-height: 1.08;
+  }
+  .h-card { @apply text-lg font-semibold tracking-tight text-fg; }
+  .lead { @apply text-pretty text-fg-muted; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+  .prose-ai { @apply text-pretty text-fg-muted; }
+  .prose-ai p + p { @apply mt-4; }
+  .prose-ai strong { @apply font-semibold text-fg; }
+  .serif-accent { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+
+  .card {
+    @apply relative rounded-[var(--radius-card)] border bg-ink-850/70 p-6;
+    border-color: var(--line);
+    transition: transform 200ms var(--ease-out-quart), border-color 200ms ease, background-color 200ms ease;
+  }
+  a.card:hover, button.card:hover, .card-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    background-color: var(--color-ink-800);
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium;
+    transition: transform 160ms var(--ease-out-quart), background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { @apply bg-electric text-white; }
+  .btn-primary:hover { @apply bg-electric-soft text-ink-950; }
+  .btn-ghost { @apply border text-fg; border-color: var(--line-strong); }
+  .btn-ghost:hover { @apply bg-ink-800; border-color: rgb(148 163 255 / 0.35); }
+  .btn:disabled { @apply cursor-not-allowed opacity-50; }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs text-fg-muted;
+    border-color: var(--line);
+  }
+  .divider { border-top: 1px solid var(--line); }
+
+  /* Badge for every simplified demo: never pass a demo off as a real model. */
+  .demo-badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-signal-warn/40 bg-signal-warn/10 px-3 py-1 font-mono text-xs text-signal-warn;
+  }
+
+  /* Subtle circuit grid used as section ground. */
+  .bg-circuit {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .glow-electric { box-shadow: 0 0 0 1px rgb(77 124 255 / 0.35), 0 10px 40px -10px rgb(77 124 255 / 0.45); }
+  .text-gradient {
+    background: linear-gradient(100deg, var(--color-electric-soft), var(--color-violet) 55%, var(--color-cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+}
+
+/* ── Reduced motion: system setting OR the in-site toggle ─────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+}
+
+/* Page enter transition (CSS only, cheap). Opacity only: a transform animation on <main>
+   would become the containing block of position:fixed and break GSAP pinning. */
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+.page-enter { animation: page-in 450ms var(--ease-out-quart); }
